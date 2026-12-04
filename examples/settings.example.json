@@ -1,0 +1,16 @@
+{
+  "config_version": 1,
+  "timeout": 10.0,
+  "request_delay": 0.25,
+  "max_requests": 200,
+  "max_redirects": 5,
+  "max_response_bytes": 2000000,
+  "user_agent": "WebSentinel/2.0.0 (+https://github.com/VoidKernelX; authorized web security diagnostics)",
+  "report_dir": "reports",
+  "check_external_links": false,
+  "max_pages": 3,
+  "max_links": 50,
+  "verify_tls": true,
+  "require_authorization": true,
+  "authorization_accepted": false
+}

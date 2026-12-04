@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "websentinel-cli"
+version = "2.0.0"
+description = "Open-source website diagnostics and analysis tool focused on security, performance, SEO, privacy, and accessibility"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "WebSentinel Contributors" }]
+keywords = ["security", "cli", "ssl", "dns", "http-headers", "diagnostics"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: System :: Networking",
+]
+dependencies = [
+  "rich>=13.7,<16",
+  "requests>=2.31,<3",
+  "beautifulsoup4>=4.12,<5",
+  "dnspython>=2.6,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<10"]
+
+[project.urls]
+Homepage = "https://github.com/VoidKernelX"
+Documentation = "https://github.com/VoidKernelX"
+Issues = "https://github.com/VoidKernelX"
+
+[project.scripts]
+websentinel = "websentinel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["websentinel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

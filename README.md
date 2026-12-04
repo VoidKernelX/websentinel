@@ -1,254 +1,133 @@
 # WebSentinel
-### See Beyond the Surface.
 
-**An open-source website diagnostics and analysis toolkit built for developers.**
+**See Beyond the Surface.**
 
-WebSentinel is a Python-based command-line tool designed to analyze websites across multiple dimensions, including security, performance, SEO, privacy, and accessibility.
+**Developer:** [VoidKernelX](https://github.com/VoidKernelX)  
+**Version:** WebSentinel CLI v2.0.0
 
-It combines multiple diagnostic tools into a single interface, providing detailed reports, scores, detected issues, and actionable recommendations.
+WebSentinel is an open-source website diagnostics and analysis tool focused on security, performance, SEO, privacy, and accessibility.
 
----
+> Use WebSentinel only on websites you own or have explicit permission to test.
 
-## Features
+## What is WebSentinel?
 
-WebSentinel includes 15 analysis modules:
+WebSentinel is a Python CLI for passive, non-destructive web diagnostics. It runs authorized checks, collects observable signals, scores categories, and generates reports in JSON, HTML, and CSV formats.
 
-| Module | Description |
-|---|---|
-| Website Scanner | General website diagnostics |
-| Website Intelligence | Domain and website information |
-| Security Headers | HTTP security header analysis |
-| SSL/TLS Analyzer | Certificate and TLS configuration checks |
-| DNS Analyzer | DNS record inspection |
-| Technology Detection | Passive technology fingerprinting |
-| Performance Analyzer | Basic performance diagnostics |
-| SEO Analyzer | Search engine optimization checks |
-| Cookie Analyzer | Cookie configuration inspection |
-| Privacy Analyzer | Privacy-related diagnostics |
-| Accessibility Analyzer | Basic accessibility checks |
-| Broken Links | Link availability verification |
-| Sitemap Analyzer | Sitemap inspection |
-| Robots Analyzer | robots.txt analysis |
-| API Inspector | Inspection of user-provided public API endpoints |
+## Key Features
 
-### Scoring System
+- **15 analysis modules**: scan, intelligence, headers, SSL/TLS, DNS, tech, performance, SEO, cookies, privacy, accessibility, links, sitemap, robots, and API inspector.
+- **Scoring system**: Security, Performance, SEO, Privacy, Accessibility, and Overall scores (0-100).
+- **Reports**: JSON, HTML, and CSV report generation and export.
+- **Management**: history, report comparison, batch scan, watchlist, plugin manager, settings, and export center.
+- **Safety controls**: URL validation, SSRF/private/metadata destination blocking, redirect revalidation, timeouts, request budgets, response size limits, and concurrency limits.
 
-WebSentinel evaluates websites using a scoring system from 0 to 100.
+## Technologies
 
-Available categories:
-
-- Security
-- Performance
-- SEO
-- Privacy
-- Accessibility
-- Overall Score
-
-Each analysis provides findings, priorities, explanations, and recommendations.
-
-Scores are diagnostic indicators, not guarantees of security or quality.
-
-## Additional Features
-
-- JSON, HTML, and CSV reports.
-- Scan history.
-- Report comparison.
-- Batch scanning.
-- Watchlist monitoring while the application is running.
-- Configurable settings.
-- Plugin management.
-- Interactive command-line interface.
-- Direct command execution.
+- Python 3.11+
+- Rich (terminal UI)
+- Requests (HTTP client)
+- BeautifulSoup4 (HTML parsing)
+- dnspython (DNS queries)
+- Pytest (automated tests)
 
 ## Requirements
 
-- Windows, Linux, or macOS.
-- Python 3.11 or newer.
-- Internet connection for online website analysis.
+- Python 3.11 or newer
+- Windows, Linux, or macOS
+- Internet access for targets you are authorized to test
 
 ## Installation
 
-### Windows
+### Windows (recommended)
 
-1. Download or clone this repository.
-2. Extract the project.
-3. Open the project folder.
-4. Run:
+1. Extract the ZIP.
+2. Run `INSTALL.bat`.
+3. Run `START.bat`.
 
-```bat
-INSTALL.bat
+### Manual installation
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Linux/macOS
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-After installation, start WebSentinel using:
+## How to Run
 
 ```bat
 START.bat
 ```
 
-### Manual Installation
-
-Clone the repository:
+Or directly:
 
 ```bash
-git clone https://github.com/VoidKernelX/WebSentinel.git
-cd WebSentinel
+.venv\Scripts\python.exe main.py
+.venv\Scripts\python.exe main.py scan https://example.com
+.venv\Scripts\python.exe main.py full https://example.com --json --html --csv
 ```
 
-Create a virtual environment:
+## Command Examples
 
 ```bash
-python -m venv .venv
+websentinel scan https://example.com
+websentinel ssl https://example.com
+websentinel dns example.com
+websentinel full https://example.com
+websentinel history
+websentinel batch targets.txt
+websentinel compare report-a.json report-b.json
+websentinel watch --list
+websentinel plugins --list
+websentinel export report.json --format html
 ```
 
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Activate it on Linux/macOS:
+If running from source without installing the package script, use:
 
 ```bash
-source .venv/bin/activate
+python main.py <command> [options]
 ```
 
-Install dependencies:
+## Scoring System
 
-```bash
-pip install -r requirements.txt
-```
+WebSentinel produces category scores from 0 to 100:
 
-## Usage
+| Category | Focus |
+|---|---|
+| Security | Headers, TLS, exposure signals, and security-related checks |
+| Performance | Response timing and performance-related observations |
+| SEO | Metadata, indexability signals, and SEO basics |
+| Privacy | Cookies, trackers, and third-party/privacy signals |
+| Accessibility | Basic accessibility checks |
+| Overall | Aggregated view of category results |
 
-Start the interactive interface:
-
-```bash
-python main.py
-```
-
-You can also execute commands directly.
-
-### Examples
-
-General website scan:
-
-```bash
-python main.py scan https://example.com
-```
-
-SSL/TLS analysis:
-
-```bash
-python main.py ssl https://example.com
-```
-
-DNS analysis:
-
-```bash
-python main.py dns example.com
-```
-
-Security headers:
-
-```bash
-python main.py headers https://example.com
-```
-
-Complete analysis:
-
-```bash
-python main.py full https://example.com
-```
-
-View scan history:
-
-```bash
-python main.py history
-```
-
-View available commands:
-
-```bash
-python main.py --help
-```
-
-Replace example.com with a domain you own or have permission to analyze.
+Scores are diagnostic indicators, not proof of security or compliance.
 
 ## Reports
 
-WebSentinel supports multiple export formats:
+WebSentinel can generate:
 
-- **JSON:** Structured data for automation and integrations.
-- **HTML:** Readable reports for documentation and sharing.
-- **CSV:** Data suitable for spreadsheets and further analysis.
+- **JSON**: machine-readable structured report.
+- **HTML**: human-readable report for review and sharing.
+- **CSV**: tabular export for spreadsheets and tracking.
 
-## Security & Responsible Use
+Reports can be saved automatically during supported scans or exported through the export center/CLI options.
 
-WebSentinel is designed for passive diagnostics and controlled website analysis.
+## Security and Limitations
 
-Its safety mechanisms include:
-
-- URL validation.
-- SSRF protection.
-- Private and internal network restrictions.
-- DNS validation.
-- Redirect revalidation.
-- Request timeouts.
-- Response and concurrency limits.
-
-WebSentinel does not aim to exploit vulnerabilities, bypass authentication, perform brute-force attacks, or conduct denial-of-service testing.
-
-Only analyze websites and endpoints you own or have explicit permission to assess.
-
-## Limitations
-
-Some results depend on external services and network availability.
-
-Performance, SEO, privacy, and accessibility checks are based primarily on accessible HTML and HTTP responses. They do not replace full browser-based testing or professional security audits.
-
-Technology detection is passive and may not identify every component.
-
-## Project Structure
-
-```text
-WebSentinel/
-├── main.py
-├── requirements.txt
-├── pyproject.toml
-├── INSTALL.bat
-├── START.bat
-├── UPDATE.bat
-├── UNINSTALL.bat
-├── websentinel/
-├── tests/
-├── docs/
-├── README.md
-├── README.pt-BR.md
-├── LICENSE
-└── CHANGELOG.md
-```
+- WebSentinel is designed for **authorized, passive, non-destructive** diagnostics only.
+- It does **not** perform exploitation, brute force, denial-of-service, authentication bypass, or evasion.
+- SSRF protections block private/local/metadata destinations and revalidate redirects.
+- Results depend on what the target exposes publicly and may include false positives or incomplete findings.
+- A good score does not guarantee that a website is secure, compliant, or free of vulnerabilities.
 
 ## Contributing
 
-Contributions, bug reports, suggestions, and improvements are welcome.
-
-Before submitting changes:
-
-1. Keep the existing architecture consistent.
-2. Preserve security protections.
-3. Add or update tests when necessary.
-4. Document new functionality.
-5. Avoid introducing unnecessary dependencies.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Keep changes passive, safe, tested, and documented.
 
 ## License
 
-This project is distributed under the license included in the repository. See [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  <strong>WebSentinel</strong><br>
-  See Beyond the Surface.
-</p>
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
